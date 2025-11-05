@@ -1,71 +1,139 @@
 ---
-import { getEntry } from "astro:content";
-import Alert from "../components/Alert.astro";
-import Guide from "../components/Guide.astro";
 import Layout from "../components/Layout.astro";
-import TableRow from "../components/TableRow.astro";
-import { supabase } from "../utils/database";
-
-export const prerender = false;
-
-let frameworks;
-let frameworksError;
-
-// Fetch frameworks data from Supabase if connection is set up
-if (supabase) {
-  const { data, error } = await supabase
-    .from("frameworks")
-    .select("*")
-    .order("likes", { ascending: false });
-  frameworks = data;
-  frameworksError = error;
-}
-
-// Get guides
-const connectGuide = await getEntry("guides", "guide-connect-supabase");
-const fetchDataGuide = await getEntry("guides", "guide-fetch-data");
 ---
 
-<Layout title="Web Frameworks">
-  {
-    supabase ? (
-      frameworks ? (
-        <>
-          <h1 class="mb-8 text-4xl font-bold">
-            Vote for Your Favorite Web Framework
-          </h1>
-          <table class="w-full text-left">
-            <thead>
-              <tr class="font-mono text-base border-t border-b">
-                <th>Name</th>
-                <th>Logo</th>
-                <th>Likes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {frameworks?.map((framework) => (
-                <TableRow framework={framework} />
-              ))}
-            </tbody>
-          </table>
-        </>
-      ) : (
-        <>
-          {frameworksError && (
-            <Alert
-              title={frameworksError.code}
-              text={frameworksError.message}
-              variant="error"
-            />
-          )}
-          {fetchDataGuide && <Guide guide={fetchDataGuide} />}
-        </>
-      )
-    ) : (
-      <>
-        <Alert title="Finish setting up your new site" text="Before your website is ready, you must complete the steps from the guide below to create, populate, and connect your Supabase database."/>
-        {connectGuide && <Guide guide={connectGuide} />}
-      </>
-    )
-  }
+<Layout title="Smarter Harbor - Coming Soon">
+  <div class="landing-container">
+    <div class="logo">
+      <span class="logo-text">SMARTER<br/>HARBOR</span>
+    </div>
+    
+    <div class="hero-content">
+      <h1 class="hero-title">Products coming<br/>to market soon.</h1>
+      <button class="cta-button">Request a demo</button>
+      <p class="contact-text">
+        Or email the founder directly at <a href="mailto:sbbits@smarter-harbor.com">sbbits@smarter-harbor.com</a>
+      </p>
+    </div>
+  </div>
 </Layout>
+
+<style>
+  .landing-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: #1a1a1a;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .landing-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('/background.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .logo {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 3;
+  }
+
+  .logo-text {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    font-family: 'Arial', sans-serif;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .cta-button {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.75rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .cta-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .contact-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .contact-text a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .contact-text a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .logo {
+      top: 1.5rem;
+      left: 1.5rem;
+    }
+
+    .logo-text {
+      font-size: 0.8rem;
+    }
+
+    .landing-container {
+      padding: 1rem;
+    }
+
+    .cta-button {
+      padding: 0.65rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-text {
+      font-size: 0.85rem;
+    }
+  }
+</style>
