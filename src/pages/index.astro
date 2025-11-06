@@ -4,16 +4,10 @@ import Layout from "../components/Layout.astro";
 
 <Layout title="Smarter Harbor - Coming Soon">
   <div class="landing-container">
-    <div class="logo">
-      <span class="logo-text">SMARTER<br/>HARBOR</span>
-    </div>
     
     <div class="hero-content">
       <h1 class="hero-title">Products coming<br/>to market soon.</h1>
-      <button class="cta-button">Request a demo</button>
-      <p class="contact-text">
-        Or email the founder directly at <a href="mailto:sbbits@smarter-harbor.com">sbbits@smarter-harbor.com</a>
-      </p>
+      <button class="cta-button">Request Info</button>
     </div>
   </div>
 </Layout>
@@ -43,22 +37,6 @@ import Layout from "../components/Layout.astro";
     background-position: center;
     opacity: 1;
     z-index: 1;
-  }
-
-  .logo {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
-    z-index: 3;
-  }
-
-  .logo-text {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
-    letter-spacing: 0.05em;
-    font-family: 'Arial', sans-serif;
   }
 
   .hero-content {
@@ -97,42 +75,13 @@ import Layout from "../components/Layout.astro";
     border-color: rgba(255, 255, 255, 0.5);
   }
 
-  .contact-text {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.8);
-    margin: 0;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-  }
-
-  .contact-text a {
-    color: #ffffff;
-    text-decoration: none;
-  }
-
-  .contact-text a:hover {
-    text-decoration: underline;
-  }
-
   @media (max-width: 768px) {
-    .logo {
-      top: 1.5rem;
-      left: 1.5rem;
-    }
-
-    .logo-text {
-      font-size: 0.8rem;
-    }
-
     .landing-container {
       padding: 1rem;
     }
 
     .cta-button {
       padding: 0.65rem 1.5rem;
-      font-size: 0.85rem;
-    }
-
-    .contact-text {
       font-size: 0.85rem;
     }
   }
